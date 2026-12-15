@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blom Rekentool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{--ink:#3A3A3A;--wit:#FFFFFF;--grijs:#F8F8F8;--n300:#EFEFEC;--n500:#DEDED8;--g400:#616161;--fout:#B3261E;
+  --display:"Roc Grotesk",roc-grotesk,"Plus Jakarta Sans",Verdana,sans-serif;--body:"Plus Jakarta Sans",Verdana,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wit);color:var(--ink);font-family:var(--body);font-weight:300;font-size:14px;line-height:1.45}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.eye{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--g400)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(16px,4vw);border-bottom:1px solid var(--n500)}
+.top .merk{font-family:var(--display);font-weight:500;font-size:18px}
+.top .payoff{font-size:12px;color:var(--g400)}
+main{max-width:980px;margin:0 auto;padding:40px max(16px,4vw) 64px;display:grid;gap:32px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:6px 0 0}
+h2{font-family:var(--display);font-weight:500;font-size:20px;margin:0}
+.intro{margin:10px 0 0;font-size:14px;color:var(--g400);max-width:62ch}
+.vlak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:720px){.vlak{grid-template-columns:1fr}}
+form{display:grid;gap:18px}
+.veld{display:grid;gap:6px}
+.veld label{font-weight:500;font-size:13.5px}
+.veld small{font-size:12px;color:var(--g400)}
+.invoer{display:flex;border:1px solid var(--ink);background:#fff}
+.invoer input{flex:1;min-width:0;height:46px;border:0;border-radius:0;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:none}
+.invoer span{display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--g400);background:var(--grijs);border-left:1px solid var(--n500)}
+.veld.fout .invoer{border-color:var(--fout)}
+.veld .melding{font-size:12px;color:var(--fout);min-height:0}
+.veld .melding:empty{display:none}
+.rij{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px}
+.knop{justify-self:start;border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.uitkomst{border:1px solid var(--ink);padding:24px;display:grid;gap:14px}
+.uitkomst .getal{font-family:var(--display);font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1}
+.uitkomst .getal small{font-size:.4em;font-weight:400;color:var(--g400);margin-left:6px}
+.uitkomst .getal.leeg{color:var(--n500)}
+.uitkomst dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:13px;border-top:1px solid var(--n500);padding-top:14px}
+.uitkomst dt{color:var(--g400)}
+.uitkomst dd{margin:0;text-align:right;font-weight:500}
+.noot{margin:0;font-size:12px;color:var(--g400)}
+.uitleg{display:grid;gap:10px;border-top:1px solid var(--n500);padding-top:28px}
+.uitleg ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;max-width:70ch}
+.formule{font-size:13.5px;margin:0;padding:12px 14px;background:var(--grijs);justify-self:start}
+footer{font-size:12px;color:var(--g400)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="merk">Blom Rekentool</div>
+  <div class="payoff">Making spaces for you.</div>
+</header>
+<main>
+  <div>
+    <div class="eye">Stof</div>
+    <h1>Stoflengte op een rol</h1>
+    <p class="intro">Bereken hoeveel strekkende meter stof er nog op een rol zit, zonder de rol af te wikkelen.</p>
+  </div>
+
+  <div class="vlak">
+    <form id="f" novalidate autocomplete="off">
+      <div class="veld" id="vD">
+        <label for="D">Buitendiameter stofrol</label>
+        <div class="invoer"><input id="D" inputmode="decimal" placeholder="bijv. 18"><span>cm</span></div>
+        <div class="melding"></div>
+      </div>
+      <div class="veld" id="vd">
+        <label for="d">Buitendiameter kartonnen koker</label>
+        <div class="invoer"><input id="d" inputmode="decimal" placeholder="bijv. 6"><span>cm</span></div>
+        <div class="melding"></div>
+      </div>
+      <div class="veld" id="vt">
+        <label for="t">Gemeten stofdikte</label>
+        <div class="rij">
+          <div class="invoer"><input id="t" inputmode="decimal" placeholder="bijv. 12"><span>mm</span></div>
+          <div class="invoer"><input id="n" inputmode="numeric" value="10" aria-label="Aantal lagen"><span>lagen</span></div>
+        </div>
+        <small>Meet bij voorkeur tien lagen op elkaar. Meet je één laag, vul dan 1 in bij lagen.</small>
+        <div class="melding"></div>
+      </div>
+      <button type="button" class="knop" id="wis">Velden leegmaken</button>
+    </form>
+
+    <div class="uitkomst" aria-live="polite">
+      <div class="eye">Berekende stoflengte</div>
+      <div class="getal leeg" id="L">0,0<small>m</small></div>
+      <dl>
+        <dt>Dikte van één laag</dt><dd id="laag">–</dd>
+        <dt>Aantal windingen (ongeveer)</dt><dd id="wind">–</dd>
+      </dl>
+      <p class="noot">De uitkomst is een schatting. Rolspanning en samendrukking van de stof geven een afwijking.</p>
+    </div>
+  </div>
+
+  <section class="uitleg">
+    <h2>Zo werkt het</h2>
+    <p class="formule">Lengte (m) = π × (D² − d²) / (40 × t)</p>
+    <ul>
+      <li>D is de buitendiameter van de stofrol in cm, d die van de koker in cm, t de dikte van één laag stof in mm.</li>
+      <li>De breedte van de stofrol doet er niet toe.</li>
+      <li>Tien lagen meten en delen door tien geeft een nauwkeurigere dikte.</li>
+      <li>De stof hoeft niet te worden afgerold.</li>
+    </ul>
+  </section>
+
+  <footer>Blom, Sneek</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const nl = (x, dec) => x.toLocaleString('nl-NL', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+
+// Leest een getal met komma of punt; leeg geeft null, ongeldig geeft NaN.
+function lees(id) {
+  const s = $(id).value.trim().replace(',', '.');
+  if (s === '') return null;
+  return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN;
+}
+
+function meld(veld, tekst) {
+  $(veld).classList.toggle('fout', !!tekst);
+  $(veld).querySelector('.melding').textContent = tekst || '';
+}
+
+// Lengte in meter: D en d in cm, t (dikte van één laag) in mm.
+function stoflengte(D, d, t) {
+  return Math.PI * (D * D - d * d) / (40 * t);
+}
+
+function reken() {
+  const D = lees('D'), d = lees('d'), t = lees('t'), n = lees('n');
+  let ok = true;
+  const fout = (veld, tekst) => { meld(veld, tekst); ok = false; };
+
+  meld('vD', ''); meld('vd', ''); meld('vt', '');
+  if (Number.isNaN(D) || D === 0) fout('vD', 'Vul een getal groter dan 0 in.');
+  if (Number.isNaN(d) || d === 0) fout('vd', 'Vul een getal groter dan 0 in.');
+  if (Number.isNaN(t) || t === 0) fout('vt', 'Vul een dikte groter dan 0 in.');
+  else if (n === null || Number.isNaN(n) || n < 1 || !Number.isInteger(n)) fout('vt', 'Vul bij lagen een heel getal vanaf 1 in.');
+  if (ok && D !== null && d !== null && d >= D) fout('vd', 'De koker moet kleiner zijn dan de stofrol.');
+
+  const laag = (ok && t !== null) ? t / n : null;
+  $('laag').textContent = laag !== null ? nl(laag, 2) + ' mm' : '–';
+
+  if (!ok || D === null || d === null || laag === null) {
+    $('L').className = 'getal leeg';
+    $('L').firstChild.nodeValue = '0,0';
+    $('wind').textContent = '–';
+    return;
+  }
+  const L = stoflengte(D, d, laag);
+  $('L').className = 'getal';
+  $('L').firstChild.nodeValue = nl(L, 1);
+  $('wind').textContent = nl((D - d) * 10 / (2 * laag), 0);
+}
+
+document.querySelectorAll('#f input').forEach(i => i.addEventListener('input', reken));
+$('wis').addEventListener('click', () => {
+  ['D', 'd', 't'].forEach(id => $(id).value = '');
+  $('n').value = '10';
+  reken();
+  $('D').focus();
+});
+reken();
+</script>
+</body>
+</html>
